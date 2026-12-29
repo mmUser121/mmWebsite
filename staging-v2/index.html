@@ -3,25 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="MatterMind is a deep-tech R&D lab embedding intelligence into the foundations of reality — bringing perception, reasoning, and autonomy into the systems that shape the physical world." />
+  <meta name="description" content="MatterMind uses Physical AI to make existing infrastructure smarter, connecting data and reasoning across energy, refining, manufacturing and logistics." />
   <meta name="theme-color" content="#06060E" />
   <meta name="color-scheme" content="dark" />
-  <title>MatterMind | AI for the Physical World and Industrial Intelligence.</title>
+  <title>MatterMind | Physical AI for Industrial Infrastructure</title>
+  <link rel="canonical" href="https://mattermind.ai/" />
+
+  <!-- Link previews (LinkedIn, WhatsApp, Slack, X, email) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MatterMind" />
+  <meta property="og:url" content="https://mattermind.ai/" />
+  <meta property="og:title" content="MatterMind | The intelligence layer for the physical economy" />
+  <meta property="og:description" content="Physical AI that makes existing infrastructure work harder and smarter, through connected understanding across complex physical systems." />
+  <meta property="og:image" content="https://mattermind.ai/images/social-share.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="MatterMind. Building the intelligence layer for the physical economy." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MatterMind | The intelligence layer for the physical economy" />
+  <meta name="twitter:description" content="Physical AI that makes existing infrastructure work harder and smarter, through connected understanding across complex physical systems." />
+  <meta name="twitter:image" content="https://mattermind.ai/images/social-share.jpg" />
+  <meta name="twitter:image:alt" content="MatterMind. Building the intelligence layer for the physical economy." />
 
   <!-- Favicons -->
   <link rel="icon" type="image/svg+xml" href="images/mm_192.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="images/mm_192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
 
-  <!-- Organization structured data (Google knowledge panel) -->
+  <!-- Organization + website structured data (Google) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "MatterMind",
-    "url": "https://mattermind.ai",
-    "logo": "https://mattermind.ai/images/mm_192.png",
-    "description": "MatterMind is a deep-tech R&D lab embedding intelligence into the foundations of reality — bringing perception, reasoning, and autonomy into the systems that shape the physical world."
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://mattermind.ai/#organization",
+        "name": "MatterMind",
+        "legalName": "MatterMind Ltd",
+        "url": "https://mattermind.ai/",
+        "logo": "https://mattermind.ai/images/mm_192.png",
+        "description": "MatterMind uses Physical AI to make existing infrastructure smarter, connecting data and reasoning across energy, refining, manufacturing and logistics.",
+        "sameAs": ["https://www.linkedin.com/company/mattermindai"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://mattermind.ai/#website",
+        "name": "MatterMind",
+        "url": "https://mattermind.ai/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://mattermind.ai/#organization" }
+      }
+    ]
   }
   </script>
 
@@ -116,7 +149,7 @@
       overflow: hidden;
       background-color: #06060E;
       /* Derived scroll-linked variables. CSS does the maths; JS only sets
-         --page-scroll-progress on :root. */
+         --page-scroll-progress on .hero and .feature-reel. */
       --hero-progress: var(--page-scroll-progress, 0);
       --hero-scale: calc(1 - 0.08 * var(--hero-progress));               /* 1.00 → 0.92 */
       --hero-content-opacity: calc(1 - var(--hero-progress));            /* 1.00 → 0.00 */
@@ -199,6 +232,14 @@
     /* Mobile: lift the cue clear of the iOS Safari URL bar at the bottom. Dial. */
     @media (max-width: 767px) {
       .scroll-cue { bottom: clamp(60px, 10vh, 92px); }
+    }
+    /* Shorter laptop windows: drop the cue lower to clear the two-line intro.
+       Very short windows / small phones: no room for it, so hide it. */
+    @media (min-width: 1024px) and (max-height: 840px) {
+      .scroll-cue { bottom: 12px; }
+    }
+    @media (min-width: 1024px) and (max-height: 740px), (max-width: 767px) and (max-height: 700px) {
+      .scroll-cue { display: none; }
     }
 
     /* Hero video fade-wrapper — handles the LOAD-time fade-in (opacity 0→1
@@ -339,6 +380,10 @@
       .h1-display .h1-line-2 { display: inline; }
       .h1-display .italic-line { display: block; }
     }
+    /* Phones: let the italic phrase flow on from "work" so it isn't orphaned. */
+    @media (max-width: 767px) {
+      .h1-display .italic-line { display: inline; }
+    }
 
     .intro-text {
       font-family: 'Sora', sans-serif;
@@ -468,6 +513,15 @@
     @media (max-width: 420px) {
       .hero-text { padding: 0 40px; }
     }
+    /* Mid-height phones: tuck the text up a little to keep the scroll cue clear. */
+    @media (max-width: 767px) and (max-height: 780px) {
+      .hero-text { margin-top: 90px; }
+    }
+    /* Desktop: wide enough to hold "MatterMind makes your infrastructure" on
+       one line at every headline size. */
+    @media (min-width: 1024px) {
+      .hero-text { max-width: 1240px; padding: 0 1rem; }
+    }
 
     /* Sequenced reveal — words fade up one by one, then the subheader.
        Timings are tuned for a slow, deliberate "luxury" cadence. */
@@ -481,7 +535,7 @@
     .intro-text {
       opacity: 0;
       transform: translateY(8px);
-      /* Appears together with the last two words ("physical economy.",
+      /* Appears together with the last two words ("and smarter.",
          which start at 1480ms / 1610ms). */
       animation: line-reveal 1200ms cubic-bezier(.2,.6,.2,1) 1500ms forwards;
     }
@@ -510,7 +564,7 @@
         opacity: 1;
       }
       .hero { --page-scroll-progress: 0 !important; }
-      .feature-reel { --page-scroll-progress: 0 !important; }
+      .feature-reel { --page-scroll-progress: 1 !important; }   /* video fully visible, no motion */
     }
 
     /* Mobile menu icon */
@@ -618,12 +672,15 @@
         rgba(6, 6, 14, 0) 100%
       );
       padding: clamp(40px, 6vw, 100px) 0;
-      /* Scroll-linked scale: as the reel scrolls into view, the frame grows
-         from 0.94 → 1.04 (peaks slightly larger than its at-rest size, per
-         the design ref). Driven by the same --page-scroll-progress that
-         fades out the hero. */
-      --reel-progress: var(--page-scroll-progress, 0);
-      --reel-scale: calc(0.94 + 0.10 * var(--reel-progress));
+      /* Scroll-linked entrance: as the reel scrolls into view, the frame fades
+         in (0 to 100%) and grows to full size, from 75% on desktop / tablet
+         and 60% on phones. Browsers with native
+         scroll-driven animations use the @supports block further down; these
+         variables are the JS-driven fallback for the rest. Defaults to 1 so the
+         video is simply visible if neither runs. */
+      --reel-progress: var(--page-scroll-progress, 1);
+      --reel-scale: calc(0.75 + 0.25 * var(--reel-progress));
+      --reel-opacity: min(1, calc(var(--reel-progress) * var(--reel-progress) / 0.81));   /* slow start, solid by 90% of the way in */
     }
     .feature-reel-container {
       max-width: 1280px;
@@ -638,6 +695,10 @@
        kept; no crop (native 16:9 preserved). */
     @media (max-width: 767px) {
       .feature-reel-container { padding: 0 16px; }
+      .feature-reel {
+        --reel-scale: calc(0.60 + 0.40 * var(--reel-progress));
+        --reel-opacity: min(1, calc(var(--reel-progress) / 0.6));   /* solid by 60% of the way in */
+      }
     }
     .feature-reel-frame {
       position: relative;
@@ -648,8 +709,65 @@
       background-color: #06060E;
       transform: scale(var(--reel-scale));
       transform-origin: center center;
-      will-change: transform;
+      opacity: var(--reel-opacity);
+      will-change: transform, opacity;
     }
+    /* Native scroll-driven version of the hero to reel transition. The browser
+       ties these animations to the scroll itself, off the main thread, so they
+       can't fall out of step with the page the way a scroll handler can. */
+    @supports (animation-timeline: view()) and (timeline-scope: --reel) {
+      @media (prefers-reduced-motion: no-preference) {
+        body { timeline-scope: --reel; }
+        .feature-reel-container { view-timeline: --reel block; }
+        /* From the video's top edge entering the screen, to it being centred. */
+        .feature-reel-frame {
+          animation: reel-enter linear both;
+          animation-timeline: --reel;
+          animation-range: entry 0% cover 50%;
+        }
+        /* Hero recedes over the first screen of scroll. */
+        .hero-bg, .hero-content, .hero-darken, .scroll-cue {
+          animation: hero-recede linear both;
+          animation-timeline: scroll(root block);
+          animation-range: 0px 100vh;
+        }
+        .hero-darken { animation-name: hero-darken-in; will-change: opacity; }
+        .scroll-cue  { animation-name: scroll-cue-out; }
+        /* Phones: hero is gone by the time the video is centred. */
+        @media (max-width: 767px) {
+          .hero-bg, .hero-content, .hero-darken, .scroll-cue {
+            animation-timeline: --reel;
+            animation-range: entry 0% cover 50%;
+          }
+          .hero-bg { animation-name: hero-bg-recede-mobile; }
+          .feature-reel-frame { animation-name: reel-enter-mobile; }
+        }
+      }
+    }
+    /* Desktop / tablet: barely there at first, then builds. */
+    @keyframes reel-enter {
+      0%   { opacity: 0; transform: scale(0.75); }
+      30%  { opacity: 0.11; }
+      60%  { opacity: 0.44; }
+      90%  { opacity: 1; }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes reel-enter-mobile {
+      0%   { opacity: 0; transform: scale(0.60); }
+      60%  { opacity: 1; }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes hero-recede {
+      from { opacity: 1; transform: scale(1); }
+      to   { opacity: 0; transform: scale(0.92); }
+    }
+    @keyframes hero-bg-recede-mobile {
+      from { opacity: 1; transform: translateY(-18%) scale(1); }
+      to   { opacity: 0; transform: translateY(-18%) scale(0.92); }
+    }
+    @keyframes hero-darken-in { from { opacity: 0; } to { opacity: 0.55; } }
+    @keyframes scroll-cue-out { 0% { opacity: 1; } 14%, 100% { opacity: 0; } }
+
     .feature-reel-video {
       position: absolute;
       inset: 0;
@@ -1599,7 +1717,7 @@
       }
     }
 
-    .footer-col h3 {
+    .footer-col h2 {
       font-family: 'Noto Serif Display', serif;
       font-weight: 300;
       font-size: clamp(26px, 3.2vw, 40px);
@@ -1608,12 +1726,12 @@
       color: #FFFFFF;
       margin: 0 0 clamp(20px, 2.5vw, 32px) 0;
     }
-    .footer-col h3 .h2-line { display: block; }
+    .footer-col h2 .h2-line { display: block; }
 
     /* Mobile-only hero title downscale: .h1-display drops to 44px below 768px.
        Placed AFTER the base rule so source order wins the cascade. */
     @media (max-width: 767px) {
-      .h1-display { font-size: clamp(36px, 9.4vw, 40px); line-height: 1.08; }
+      .h1-display { font-size: clamp(27px, 8.6vw, 36px); line-height: 1.12; }
     }
     /* Mobile type scale-up: section headers 32px, body copy 16px, so the type
        reads larger on phones. Scoped to ≤767px so tablet/desktop keep the
@@ -1623,7 +1741,7 @@
       .install-heading,
       .think-heading,
       .philosophy,
-      .footer-col h3 { font-size: 30px; }
+      .footer-col h2 { font-size: 30px; }
       /* Small screens: the ontology heading is the longest — let it scale down
          a touch (stays 30px on ~430px+ phones, smaller below), balance its
          lines so it isn't 4 ragged lines, and sit it higher (drop the desktop
@@ -1975,14 +2093,14 @@
       <!-- Hero text block — always presents underneath the M-mark -->
       <div class="hero-text">
         <h1 class="h1-display">
-          <span class="word">Building</span>
-          <span class="word">the</span>
-          <span class="word">intelligence</span>
-          <span class="word">layer</span>
-          <span class="h1-line-2"><span class="word">for</span> <span class="word">the</span> <span class="italic-line"><span class="word">physical</span> <span class="word">economy.</span></span></span>
+          <span class="word">MatterMind</span>
+          <span class="word">makes</span>
+          <span class="word">your</span>
+          <span class="word">infrastructure</span>
+          <span class="h1-line-2"><span class="word">work</span> <span class="italic-line"><span class="word">harder</span> <span class="whitespace-nowrap"><span class="word">and</span> <span class="word">smarter.</span></span></span></span>
         </h1>
-        <p class="intro-text mt-5 md:mt-6 mx-auto max-w-[34ch] lg:max-w-none lg:whitespace-nowrap">
-          Bringing perception, reasoning, and autonomy into the systems that shape the physical world.
+        <p class="intro-text mt-5 md:mt-6 mx-auto max-w-[34ch] md:max-w-[60ch] lg:max-w-[72ch]" style="text-wrap: balance;">
+          Connecting data and understanding across complex physical systems to help organisations improve performance, efficiency and reliability.
         </p>
       </div>
     </div>
@@ -2055,7 +2173,7 @@
         <div class="body-copy ci-rise" style="--rise-delay: 280ms;">
           <p>The physical economy does not run on language. It runs on reality. MatterMind is building the intelligence layer for that reality.</p>
           <p>Today&rsquo;s AI can reason through language, but the physical economy runs on systems, constraints, and real-world cause and effect. Its data, context, and operational knowledge remain fragmented across machines, models, processes, and people.</p>
-          <p style="font-weight: 400;">MatterMind creates a foundational layer for machine-readable industrial reality. Systems that learn from operations, understand cause and effect, and continuously evolve to shape better realities.</p>
+          <p style="font-weight: 400;">MatterMind&rsquo;s Physical AI creates a foundational layer for machine-readable industrial reality. Systems that learn from operations, understand cause and effect, and continuously evolve to shape better realities.</p>
         </div>
       </div>
     </div>
@@ -2102,7 +2220,7 @@
     <div class="max-w-[1280px] mx-auto px-5 md:px-10 lg:px-14">
       <div class="think-text">
         <h2 class="think-heading reveal-up">We are teaching infrastructure to think, across global industries.</h2>
-        <p class="think-body reveal-up" style="--reveal-delay: 180ms;">With Connected Understanding, MatterMind helps physical systems produce more, waste less, and operate smarter by eliminating hidden inefficiencies.</p>
+        <p class="think-body reveal-up" style="--reveal-delay: 180ms;">With Connected Understanding, our Physical AI helps existing infrastructure produce more, waste less, and operate smarter across energy, refining, manufacturing and logistics.</p>
       </div>
     </div>
 
@@ -2158,10 +2276,10 @@
 
         <!-- Left column — invitation -->
         <div class="footer-col">
-          <h3>
+          <h2>
             <span class="h2-line">Architects of</span>
             <span class="h2-line">a new reality</span>
-          </h3>
+          </h2>
           <p>
             We are seeking individuals who possess the rare combination of technical mastery and physical curiosity. <a href="mailto:support@mattermind.ai">Join us</a> on our journey.
           </p>
@@ -2171,8 +2289,8 @@
 
         <!-- Right column — contact form -->
         <div class="footer-col" id="contact">
-          <h3>Get in touch</h3>
-          <p>Inquire about partnerships, research collaborations, or investment.</p>
+          <h2>Get in touch</h2>
+          <p>Explore a use case, discuss a partnership, or talk to us about investment.</p>
 
           <!--
             CONTACT FORM
@@ -2201,6 +2319,7 @@
             <div class="form-field">
               <label for="form-inquiry">Inquiry type</label>
               <select id="form-inquiry" name="inquiry_type" required>
+                <option value="use_case">Explore a use case</option>
                 <option value="partnerships">Partnerships</option>
                 <option value="research">Research</option>
                 <option value="investment">Investment</option>
@@ -2892,51 +3011,59 @@
     })();
 
     // Scroll-linked hero → feature reel transition (V2). Writes a single
-    // --page-scroll-progress (0 → 1) CSS variable on :root; CSS rules on
-    // .hero and .feature-reel derive scale, opacity, and darken from it.
+    // --page-scroll-progress (0 → 1) CSS variable; CSS rules on .hero and
+    // .feature-reel derive scale, opacity, and darken from it.
     //   progress = 0 when the feature reel's top edge is at the viewport
     //              bottom (reel still below view); hero is at rest.
     //   progress = 1 when the feature reel's top edge is at the viewport
     //              top (hero fully receded + faded; reel fully in view).
-    // Reversible — scrolling back up walks progress back to 0.
+    // Reversible: scrolling back up walks progress back to 0.
+    // Set on the two sections that use it, NOT on :root: a :root write restyles
+    // every element on the page on every scroll frame.
     (function () {
       const reel = document.querySelector('.feature-reel');
-      if (!reel) return;
-      const root = document.documentElement;
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduced) return;
+      const hero = document.querySelector('.hero');
+      if (!reel || !hero) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      // Fallback only: browsers with native scroll-driven animations do this in CSS.
+      if (window.CSS && CSS.supports('animation-timeline: view()') && CSS.supports('timeline-scope: --reel')) return;
 
-      const frame = reel.querySelector('.feature-reel-frame');
+      // Mobile measures the container, not the frame: the frame is what gets
+      // scaled, so measuring it would feed the animation back into itself.
+      const box = reel.querySelector('.feature-reel-container');
+      let vh = window.innerHeight || 1, lastW = window.innerWidth;
       let ticking = false;
       function update() {
-        const vh = window.innerHeight || 1;
-        let p;
-        if (window.innerWidth <= 767 && frame) {
-          // Mobile: the reel reaches full scale (and the hero fully recedes/
-          // fades) by the time the VIDEO is vertically centred. 0 when the
-          // frame's top edge sits at the viewport bottom; 1 when the frame's
-          // centre reaches the viewport middle. Faster than desktop so the hero
-          // is barely visible by mid-screen.
-          const r = frame.getBoundingClientRect();
-          const denom = vh / 2 + r.height / 2;
-          p = Math.max(0, Math.min(1, (vh - r.top) / denom));
-        } else {
-          // Desktop/tablet (unchanged): 0 when reelTop ≥ vh (reel below
-          // viewport); 1 when reelTop ≤ 0 (reel top at or above viewport top).
-          const reelTop = reel.getBoundingClientRect().top;
-          p = Math.max(0, Math.min(1, 1 - reelTop / vh));
-        }
-        root.style.setProperty('--page-scroll-progress', p.toFixed(4));
         ticking = false;
+        let p;
+        if (lastW <= 767 && box) {
+          // Mobile: full scale (and the hero fully faded) by the time the VIDEO
+          // is vertically centred. 0 when its top edge is at the viewport bottom.
+          const r = box.getBoundingClientRect();
+          p = (vh - r.top) / (vh / 2 + r.height / 2);
+        } else {
+          // Desktop/tablet: 0 when the reel is below the viewport; 1 when its
+          // top reaches the viewport top.
+          p = 1 - reel.getBoundingClientRect().top / vh;
+        }
+        const v = Math.max(0, Math.min(1, p)).toFixed(4);
+        hero.style.setProperty('--page-scroll-progress', v);
+        reel.style.setProperty('--page-scroll-progress', v);
       }
       function onScroll() {
-        if (!ticking) {
-          requestAnimationFrame(update);
-          ticking = true;
-        }
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(update);
       }
       window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll, { passive: true });
+      window.addEventListener('resize', () => {
+        // Phones: ignore height-only changes. The browser's address bar showing
+        // or hiding mid-scroll would otherwise make the scale jump.
+        const w = window.innerWidth;
+        if (w <= 767 && w === lastW) return;
+        lastW = w; vh = window.innerHeight || 1;
+        onScroll();
+      }, { passive: true });
       update();
     })();
 
